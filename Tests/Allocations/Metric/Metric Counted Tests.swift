@@ -20,5 +20,13 @@
                 Benchmark.consume(sink.counter(identity))
             }
         }
+
+        @Test
+        func `A duration taken by the sink that discards`() {
+            let timer = Metric.Discard()
+            Self.record("Metric.Discard.take(_: Duration)", expected: 0) {
+                Benchmark.consume(timer.take(Duration.seconds(1)))
+            }
+        }
     }
 #endif
