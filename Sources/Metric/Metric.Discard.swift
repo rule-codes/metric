@@ -1,6 +1,6 @@
 extension Metric {
 
-    public struct Discard: Sendable {
+    public struct Discard {
 
         @inlinable
         public init() {}
@@ -54,3 +54,6 @@ extension Metric.Discard: Metric.Sink {
     @inlinable
     public func release(_ kind: Metric.Kind, _ identity: Metric.Identity) {}
 }
+
+extension Metric.Discard: Swift.Equatable {}
+extension Metric.Discard: Swift.Hashable {}
